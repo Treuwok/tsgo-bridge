@@ -29,7 +29,7 @@
 ## 2. 架構
 
 ```
-                       ┌────────────── tsgo-bridge（Node ≥ 20，零 runtime 依賴，只依賴 typescript@7.0.2）──────────────┐
+                       ┌────────────── tsgo-bridge（Node ≥ 20，零 runtime 依賴，只依賴 typescript@7.1.2）──────────────┐
 Claude Code ──LSP────► │ lsp 前端：pull→push、去重、文件狀態、initialize 改寫           │
  (plugin lspServers)   │                                                              ├──► TsgoManager（每個 workspace root 一個）
                        │                                                              │     ├ 直接 spawn 原生 tsc(.exe) --lsp --stdio
@@ -81,7 +81,7 @@ Codex ──MCP(stdio)───► │ mcp 前端：ts_diagnostics / ts_hover / 
 ```
 tsgo-bridge/
 ├── package.json                 # name: tsgo-bridge, bin: { "tsgo-bridge": "bin/tsgo-bridge.mjs" }
-│                                #   dependencies: { "typescript": "7.0.2" }  engines: { node: ">=20" }
+│                                #   dependencies: { "typescript": "7.1.2" }  engines: { node: ">=20" }
 ├── bin/tsgo-bridge.mjs          # 子指令：lsp | mcp | setup | doctor | uninstall | version
 ├── src/
 │   ├── tsgo-manager.mjs         # 共用核心
@@ -149,7 +149,7 @@ npx -y github:<owner>/tsgo-bridge setup
 | 項目 | 方式 | 預設 |
 |---|---|---|
 | 閒置停止 | Claude：plugin `userConfig.idle_minutes` → `.lsp.json` env `TSGO_IDLE_MS`；Codex：`codex mcp add --env TSGO_IDLE_MS=...` | 10 分鐘 |
-| TS 7 版本 | 跟著 tsgo-bridge 版本（固定在 package.json），升級 = 發新版 | 7.0.2 |
+| TS 7 版本 | 跟著 tsgo-bridge 版本（固定在 package.json），升級 = 發新版 | 7.1.2（0.1.4 起；0.1.3 以前是 7.0.2） |
 | log | `TSGO_BRIDGE_LOG=<檔案>`（輪替，5 MB × 2） | 關閉 |
 | 自訂執行檔 | `TSGO_TSC=<路徑>` | 無 |
 | 閒置 worktree 釋放 | 與閒置停止共用 `idle_minutes` / `TSGO_IDLE_MS`（只有 LSP 用；MCP 每個 git root 一個 TsgoManager，各自閒置停止，並沿用每個 manager 50 份文件的上限） | 10 分鐘 |
