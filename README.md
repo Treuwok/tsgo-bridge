@@ -43,7 +43,7 @@ tsgo-bridge is a temporary bridge. It exists because tsgo and the agent clients 
 2. **Claude Code accepts only pushed diagnostics.** Claude Code does not ask the server for diagnostics. If you connect tsgo directly to Claude Code, Claude Code shows no type errors after an edit.
 3. **Codex has no LSP client.** Codex cannot use any language server directly. It can use MCP servers.
 
-These issues track the problem. Status on 2026-11-01:
+These issues track the problem. Status on 2026-12-19 (TypeScript 7.1.2 was tested: it does not push per-file diagnostics):
 
 | Item | Proposed change | Status |
 |---|---|---|
